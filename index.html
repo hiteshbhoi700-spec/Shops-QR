@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#2a0a1e; --bg2:#57153b; --gold:#e7b84b; --cream:#fff5dc;
+  --card:rgba(255,248,235,.09); --border:rgba(231,184,75,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; justify-content:center;
+  padding:24px 16px 36px; color:var(--cream);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(231,184,75,.22), transparent 55%),
+    linear-gradient(170deg, var(--bg2) 0%, var(--bg1) 65%, #16040f 100%);
+}
+.wrap{width:100%; max-width:420px; text-align:center}
+.hero{
+  padding:26px 20px 22px; border-radius:28px;
+  background:var(--card); border:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.avatar{
+  width:78px; height:78px; margin:0 auto 14px; border-radius:50%;
+  display:grid; place-items:center; font-size:2rem; font-weight:800; color:#2a0a1e;
+  background:linear-gradient(135deg,#ffe7a3,#e7b84b 55%,#b87a1c);
+  box-shadow:0 0 0 4px rgba(231,184,75,.22);
+}
+h1{
+  margin:0; font-family:"Rozha One",serif; font-weight:400; font-size:2.1rem; line-height:1.12;
+  color:#fff2cc; letter-spacing:.3px;
+}
+.sub{margin:8px 0 0; font-size:.95rem; color:rgba(255,245,220,.78)}
+.list{display:flex; flex-direction:column; gap:12px; margin-top:16px}
+.item{
+  display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--cream);
+  padding:14px 16px; border-radius:20px; text-align:left;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,245,220,.14);
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.item:hover{transform:translateY(-2px); border-color:var(--gold); background:rgba(255,255,255,.12)}
+.ico{
+  width:46px; height:46px; border-radius:14px; display:grid; place-items:center; flex:none;
+  font-weight:800; font-size:1.15rem; color:#fff;
+}
+.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+.wa{background:#25d366}
+.upi{background:#5f259f}
+.stamp{background:linear-gradient(135deg,#e7b84b,#b87a1c); color:#2a0a1e}
+.item strong{display:block; font-size:1.02rem}
+.item small{display:block; font-size:.84rem; color:rgba(255,245,220,.72)}
+.upi-box{
+  margin-top:14px; padding:12px 14px; border-radius:16px;
+  background:rgba(0,0,0,.22); border:1px dashed rgba(231,184,75,.45);
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.upi-box span{font-size:.88rem; word-break:break-all; color:#ffe7a3}
+.copy{
+  border:0; border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer;
+  background:var(--gold); color:#2a0a1e; flex:none;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="avatar" id="avatar">S</div>
+    <h1 id="name">Shop Name</h1>
+    <p class="sub" id="tagline">Humse yahan connect karein</p>
+
+    <div class="list">
+      <a class="item" id="igLink" target="_blank" rel="noopener">
+        <div class="ico ig">IG</div>
+        <div><strong>Instagram</strong><small>Follow karein</small></div>
+      </a>
+      <a class="item" id="waLink" target="_blank" rel="noopener">
+        <div class="ico wa">WA</div>
+        <div><strong>WhatsApp</strong><small>Message bhejein</small></div>
+      </a>
+      <a class="item" id="upiLink">
+        <div class="ico upi">₹</div>
+        <div><strong>Pay via UPI</strong><small>GPay, PhonePe, Paytm</small></div>
+      </a>
+      <a class="item" id="stampLink">
+        <div class="ico stamp">★</div>
+        <div><strong>Digital Stamp Card</strong><small>Stamps dekhein aur reward paayein</small></div>
+      </a>
+    </div>
+
+    <div class="upi-box">
+      <span id="upiText">UPI ID load ho rahi hai...</span>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var shop = (q.get("shop") || "sumit").replace(/[^a-zA-Z0-9_-]/g, "") || "sumit";
+
+  fetch("./shops/" + encodeURIComponent(shop) + ".json", { cache: "no-store" })
+    .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+    .then(function(cfg){
+      document.title = cfg.name + " – Connect";
+      document.getElementById("name").textContent = cfg.name || "Shop";
+      document.getElementById("avatar").textContent = (cfg.name || "S").trim().charAt(0).toUpperCase();
+      if(cfg.tagline) document.getElementById("tagline").textContent = cfg.tagline;
+      if(cfg.instagram) document.getElementById("igLink").href = cfg.instagram;
+      if(cfg.whatsapp) document.getElementById("waLink").href = cfg.whatsapp;
+      if(cfg.stampUrl) document.getElementById("stampLink").href = cfg.stampUrl;
+
+      var upi = cfg.upiId || "";
+      document.getElementById("upiText").textContent = upi ? ("UPI: " + upi) : "UPI ID set nahi hai";
+      if(upi){
+        var payName = encodeURIComponent(cfg.name || "Shop");
+        document.getElementById("upiLink").href = "upi://pay?pa=" + encodeURIComponent(upi) + "&pn=" + payName + "&cu=INR";
+      }
+      document.getElementById("copyBtn").onclick = function(){
+        if(!upi) return;
+        navigator.clipboard && navigator.clipboard.writeText(upi);
+        this.textContent = "Copied";
+        var btn = this;
+        setTimeout(function(){ btn.textContent = "Copy"; }, 1400);
+      };
+    })
+    .catch(function(){
+      document.getElementById("name").textContent = "Shop config nahi mili";
+    });
+})();
+</script>
+</body>
+</html>
