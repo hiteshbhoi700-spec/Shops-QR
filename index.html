@@ -52,7 +52,7 @@ h1{
 .ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
 .wa{background:#25d366}
 .upi{background:#5f259f}
-.stamp{background:linear-gradient(135deg,#e7b84b,#b87a1c); color:#2a0a1e}
+.review{background:linear-gradient(135deg,#4285F4,#34A853)}
 .item strong{display:block; font-size:1.02rem}
 .item small{display:block; font-size:.84rem; color:rgba(255,245,220,.72)}
 .upi-box{
@@ -87,9 +87,9 @@ h1{
         <div class="ico upi">₹</div>
         <div><strong>Pay via UPI</strong><small>GPay, PhonePe, Paytm</small></div>
       </a>
-      <a class="item" id="stampLink">
-        <div class="ico stamp">★</div>
-        <div><strong>Digital Stamp Card</strong><small>Stamps dekhein aur reward paayein</small></div>
+      <a class="item" id="reviewLink" target="_blank" rel="noopener">
+        <div class="ico review">G</div>
+        <div><strong>Google Reviews</strong><small>Apna anubhav share karein</small></div>
       </a>
     </div>
 
@@ -103,7 +103,7 @@ h1{
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var shop = (q.get("shop") || "sumit").replace(/[^a-zA-Z0-9_-]/g, "") || "sumit";
+  var shop = (q.get("shop") || "bhoi-kirana").replace(/[^a-zA-Z0-9_-]/g, "") || "bhoi-kirana";
 
   fetch("./shops/" + encodeURIComponent(shop) + ".json", { cache: "no-store" })
     .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
@@ -114,7 +114,7 @@ h1{
       if(cfg.tagline) document.getElementById("tagline").textContent = cfg.tagline;
       if(cfg.instagram) document.getElementById("igLink").href = cfg.instagram;
       if(cfg.whatsapp) document.getElementById("waLink").href = cfg.whatsapp;
-      if(cfg.stampUrl) document.getElementById("stampLink").href = cfg.stampUrl;
+      if(cfg.googleReviewUrl) document.getElementById("reviewLink").href = cfg.googleReviewUrl;
 
       var upi = cfg.upiId || "";
       document.getElementById("upiText").textContent = upi ? ("UPI: " + upi) : "UPI ID set nahi hai";
